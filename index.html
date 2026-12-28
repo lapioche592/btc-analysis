@@ -1,26 +1,66 @@
-from pathlib import Path
-p=Path("/mnt/data/index.html")
-html=p.read_text(encoding="utf-8")
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f5f7">
+<title>ATLAS | Digital Asset Market Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lightweight-charts@4.2.2/dist/lightweight-charts.standalone.production.js"></script>
+<style>
+:root{color-scheme:dark;--bg:#090d12;--panel:#0e141c;--panel2:#111a24;--line:#202c38;--muted:#718092;--text:#dce5ee;--green:#00d39a;--red:#ff5268;--amber:#eab85b;--blue:#55a9ff;--mono:"IBM Plex Mono",monospace;--sans:Inter,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:12px var(--sans);min-width:320px}button,input,select{font:inherit;color:inherit;background:#101923;border:1px solid var(--line);border-radius:0;padding:7px 9px}button{cursor:pointer}button:hover,.active{border-color:var(--green);color:var(--green)}.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}.muted{color:var(--muted)}.up{color:var(--green)}.down{color:var(--red)}header{height:56px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#0b1118;gap:12px;position:sticky;top:0;z-index:5}.brand{font-weight:800;letter-spacing:2px;font-size:15px}.brand b{color:var(--green)}.topright{display:flex;align-items:center;gap:15px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:6px}.dot.live{background:var(--green);box-shadow:0 0 9px #00d39a88}.shell{padding:12px;max-width:1900px;margin:auto}.tickerbar{display:grid;grid-template-columns:repeat(6,minmax(110px,1fr));border:1px solid var(--line);background:var(--panel);margin-bottom:10px}.metric{padding:11px 13px;border-right:1px solid var(--line);min-width:0}.metric:last-child{border:0}.metric label{display:block;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}.metric strong{font:600 17px var(--mono);white-space:nowrap}.controls{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:10px 0}.controls select{min-width:105px}.grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:10px}.maincol,.sidecol{display:flex;flex-direction:column;gap:10px;min-width:0}.panel{background:var(--panel);border:1px solid var(--line);min-width:0}.panelhead{height:36px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 11px;text-transform:uppercase;letter-spacing:1px;font-size:10px;font-weight:700;color:#aab8c7}.panelbody{padding:10px}.chartpanel{height:430px}.chartwrap{height:390px;width:100%}#chart{height:100%;width:100%}.subcharts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.smallchart{height:145px}.smallchart .chartwrap{height:110px}.tablewrap{max-height:360px;overflow:auto}table{width:100%;border-collapse:collapse;font:11px var(--mono)}th{text-align:right;color:var(--muted);font:10px var(--sans);text-transform:uppercase;letter-spacing:.6px;padding:7px 8px;position:sticky;top:0;background:var(--panel2)}td{text-align:right;padding:5px 8px;border-top:1px solid #1a2530;white-space:nowrap}th:first-child,td:first-child{text-align:left}.bidbar{background:linear-gradient(90deg,transparent 0%,#00d39a18 100%)}.askbar{background:linear-gradient(90deg,transparent 0%,#ff52681b 100%)}.bookgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bookmid{text-align:center;padding:7px;border-block:1px solid var(--line);margin:7px 0;font:600 15px var(--mono)}.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;height:132px}.heatcell{min-width:0;background:#183c3c;border:1px solid #24524d;position:relative}.heatcell span{position:absolute;bottom:3px;left:2px;font:8px var(--mono);color:#d8e6e5;writing-mode:vertical-rl;transform:rotate(180deg)}.trade{display:grid;grid-template-columns:1fr 1fr 1fr;padding:5px 2px;border-bottom:1px solid #1a2530;font:10px var(--mono)}.trade span:nth-child(2){text-align:center}.trade span:last-child{text-align:right}.barline{height:5px;background:#26313d;margin-top:7px;display:flex}.barline i:first-child{background:var(--green)}.barline i:last-child{background:var(--red)}.indicatorrow{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #1a2530;font:11px var(--mono)}.status{color:var(--muted);font-size:10px}.alertrow{display:flex;gap:5px;margin-bottom:7px}.alertrow input{min-width:0;width:100%}.alertlist{font:10px var(--mono);color:var(--muted)}.foot{padding:12px 2px;color:var(--muted);font-size:10px;line-height:1.6}.pill{border:1px solid var(--line);padding:3px 6px;font:10px var(--mono);color:var(--muted)}.error{color:var(--amber)}@media(max-width:1050px){.grid{grid-template-columns:1fr}.sidecol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.tickerbar{grid-template-columns:repeat(3,1fr)}.metric:nth-child(3){border-right:0}.metric:nth-child(-n+3){border-bottom:1px solid var(--line)}}@media(max-width:650px){header{padding:0 10px}.topright{gap:7px}.topright .hide-sm{display:none}.shell{padding:7px}.tickerbar{grid-template-columns:repeat(2,1fr)}.metric:nth-child(odd){border-right:1px solid var(--line)}.metric:nth-child(even){border-right:0}.metric:nth-child(3){border-right:1px solid var(--line)}.sidecol{grid-template-columns:1fr}.chartpanel{height:350px}.chartwrap{height:310px}.subcharts{grid-template-columns:1fr}.controls{gap:5px}.controls select{flex:1}.bookgrid{gap:4px}}
+</style>
 
-# Expand chart area and add a compact charting toolbar with drawing and indicator controls.
-html=html.replace(
-'<section class="panel chartpanel"><div class="panelhead"><span>PRICE ACTION / CANDLES</span><span id="chartPair" class="muted">BTCUSDT · 15m</span></div><div class="panelbody" style="height:calc(100% - 36px)"><div id="chart" class="chartwrap"></div></div></section>',
-'''<section class="panel chartpanel">
-   <div class="panelhead"><span>PRICE ACTION / ADVANCED CHART</span><span id="chartPair" class="muted">BTCUSDT · 15m</span></div>
-   <div class="charttools">
-    <span class="toolgroup"><button class="tool active" data-draw="cursor" title="Curseur">↖</button><button class="tool" data-draw="hline" title="Ligne horizontale">━</button><button class="tool" data-draw="trend" title="Ligne de tendance">／</button><button class="tool" data-draw="text" title="Ajouter une annotation">T</button><button class="tool" data-draw="erase" title="Effacer les dessins">⌫</button></span>
-    <span class="toolgroup"><select id="indicatorSelect"><option value="">+ INDICATEUR</option><option value="ema20">EMA 20</option><option value="ema50">EMA 50</option><option value="sma200">SMA 200</option><option value="bb">Bollinger Bands</option><option value="vwap">VWAP session</option></select><button id="addIndicator">ADD</button></span>
-    <span class="chart-help">Sélectionne un outil puis clique / trace sur le graphique.</span>
-   </div>
-   <div class="panelbody chartbody"><div id="chart" class="chartwrap"><canvas id="drawingLayer"></canvas></div></div>
-  </section>'''
-)
-html=html.replace(
-'<section class="panel"><div class="panelhead"><span>LIQUIDITY DISTRIBUTION · LIVE ORDER BOOK</span><span class="status">DEPTH SNAPSHOT · NOT LIQUIDATIONS</span></div><div class="panelbody"><div class="heat" id="heatmap"></div><div class="status" style="margin-top:7px">Cell intensity represents relative visible resting size around the mid-price. Binance BTCUSDT only.</div></div></section>',
-'''<section class="panel"><div class="panelhead"><span>LIQUIDITY HEATMAP · ORDER BOOK HISTORY</span><span class="status">LIVE SNAPSHOTS · BINANCE SPOT</span></div><div class="panelbody"><div class="heatmap-meta"><span>ASK LIQUIDITY ↑</span><span>TIME →</span><span>BID LIQUIDITY ↓</span></div><canvas id="liquidityMap" width="1200" height="300"></canvas><div class="heat-legend"><span>LOW DEPTH</span><i></i><i></i><i></i><i></i><span>HIGH DEPTH</span></div><div class="status" style="margin-top:7px">Historique glissant des niveaux visibles du carnet BTCUSDT. Intensité = taille relative affichée, pas liquidations futures.</div></div></section>'''
-)
+<style>
+:root{
+ color-scheme:light;
+ --bg:#f1f3f5;--panel:#ffffff;--panel2:#f6f8fa;--line:#d8dee5;
+ --muted:#697786;--text:#17212b;--green:#087f5b;--red:#c23d4b;
+ --amber:#946200;--blue:#245f9e;--mono:"IBM Plex Mono",monospace;
+ --sans:"Inter",Arial,sans-serif
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:12px}
+button,input,select{background:#fff;color:#17212b;border:1px solid #cbd3dc;border-radius:0}
+button{font-weight:600;letter-spacing:.25px}
+button:hover,.active{background:#f1f6f4;border-color:#087f5b;color:#087f5b}
+header{height:62px;background:#fff;border-bottom:1px solid #cbd3dc;box-shadow:0 1px 2px #17212b0a}
+.brand{font-size:14px;letter-spacing:2.2px;color:#152333}
+.brand b{color:#087f5b}
+.pill{background:#f6f8fa;border-color:#d8dee5;color:#596777}
+.shell{padding:16px;max-width:1920px}
+.tickerbar{background:#fff;border-color:#cfd7df}
+.metric{padding:13px 15px;border-color:#e1e6eb}
+.metric label{color:#687786;font-size:9px;font-weight:700;letter-spacing:1.15px}
+.metric strong{color:#17212b;font-size:18px}
+.controls{margin:12px 0 14px}
+.controls select,.controls button{min-height:34px}
+.panel{background:#fff;border-color:#cfd7df;box-shadow:0 1px 2px #17212b08}
+.panelhead{height:38px;background:#fafbfc;border-bottom-color:#dfe4e9;color:#334252;font-size:9px;letter-spacing:1.15px}
+.panelbody{padding:11px}
+.chartpanel{height:445px}
+.chartwrap{height:405px}
+.smallchart{height:150px}
+.smallchart .chartwrap{height:115px}
+td{border-top-color:#edf0f3;color:#263442}
+th{background:#f5f7f9;color:#637282;border-bottom:1px solid #dfe4e9}
+.bidbar{background:linear-gradient(90deg,transparent 0%,#087f5b12 100%)}
+.askbar{background:linear-gradient(90deg,transparent 0%,#c23d4b12 100%)}
+.bookmid{border-color:#dfe4e9;color:#17212b}
+.barline{background:#e8edf1}
+.indicatorrow,.trade{border-bottom-color:#edf0f3}
+.status,.muted{color:#718091}
+.foot{color:#6b7886;border-top:1px solid #d8dee5;margin-top:12px}
+.heatcell{border-color:#d5e0dc}
+.alertlist{color:#667483}
+.error{color:#946200}
+@media(max-width:650px){header{height:56px}.shell{padding:8px}.metric strong{font-size:15px}}
+</style>
 
-extra_css=r"""
+
 <style>
 .chartpanel{height:510px}
 .charttools{min-height:42px;padding:5px 9px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #dfe4e9;background:#f7f9fb}
@@ -40,40 +80,88 @@ extra_css=r"""
 .heat-legend i:nth-of-type(2){background:#9fd5c1}.heat-legend i:nth-of-type(3){background:#48a985}.heat-legend i:nth-of-type(4){background:#087f5b}
 @media(max-width:650px){.chartpanel{height:470px}.charttools{gap:6px}.chart-help{display:none}#liquidityMap{height:200px}}
 </style>
-"""
-html=html.replace("</head>",extra_css+"\n</head>")
 
-# Add drawing/indicator/heatmap state to the app.
-html=html.replace(
-"let symbol='BTCUSDT', interval='15m', ws=null, reconnectTimer=null, book={bids:[],asks:[]}, candles=[], trades=[], lastPrice=0, alerts=[], sound=false, chart, candleSeries, volumeSeries, rsiChart,rsiSeries,macdChart,macdSeries;",
-"let symbol='BTCUSDT', interval='15m', ws=null, reconnectTimer=null, book={bids:[],asks:[]}, candles=[], trades=[], lastPrice=0, alerts=[], sound=false, chart, candleSeries, volumeSeries, rsiChart,rsiSeries,macdChart,macdSeries;\\nlet drawMode='cursor',drawings=[],pendingDraw=null,indicatorSeries={},heatHistory=[];"
-)
-
-# Modify chart initialization to include the overlay canvas resize handling.
-html=html.replace(
-"chart=makeChart($('chart'),390);candleSeries=chart.addCandlestickSeries",
-"chart=makeChart($('chart'),390);candleSeries=chart.addCandlestickSeries"
-)
-html=html.replace(
-"new ResizeObserver(()=>{for(const [c,e] of [[chart,'chart'],[rsiChart,'rsiChart'],[macdChart,'macdChart']])c.applyOptions({width:$(e).clientWidth})}).observe($('chart'));",
-"new ResizeObserver(()=>{for(const [c,e] of [[chart,'chart'],[rsiChart,'rsiChart'],[macdChart,'macdChart']])c.applyOptions({width:$(e).clientWidth});resizeDrawingLayer();renderDrawings()}).observe($('chart'));\\nsetupDrawingTools();"
-)
-
-# Add indicator series updates within updateIndicators.
-needle="rsiSeries.setData(rsi.map((v,j)=>v==null?null:{time:candles[j].time,value:v}).filter(Boolean));macdSeries.setData(mac.map((v,j)=>({time:candles[j].time,value:v-sig[j]})));"
-replacement=needle+"""
+</head>
+<body>
+<header><div class="brand">ATLAS <b>·</b> DIGITAL ASSET INTELLIGENCE</div><div class="topright"><span class="pill">SPOT · BTCUSDT</span><span class="hide-sm status">MARKET DATA MONITOR</span><span class="mono"><i id="liveDot" class="dot"></i><span id="connection">CONNECTING</span></span></div></header>
+<div class="shell">
+<section class="tickerbar">
+ <div class="metric"><label>BTC / USDT</label><strong id="price">—</strong></div>
+ <div class="metric"><label>24H CHANGE</label><strong id="change">—</strong></div>
+ <div class="metric"><label>24H HIGH / LOW</label><strong id="highlow" style="font-size:13px">—</strong></div>
+ <div class="metric"><label>24H VOLUME (BTC)</label><strong id="volume">—</strong></div>
+ <div class="metric"><label>SPREAD</label><strong id="spread">—</strong></div>
+ <div class="metric"><label>BOOK IMBALANCE</label><strong id="imbalance">—</strong></div>
+</section>
+<div class="controls">
+ <select id="symbol"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="SOLUSDT">SOL / USDT</option></select>
+ <select id="interval"><option>1m</option><option>5m</option><option selected>15m</option><option>1h</option><option>4h</option><option>1d</option></select>
+ <button id="refresh">RECONNECT</button><button id="sound">ALERT SOUND: OFF</button>
+ <span class="status" id="updated">Waiting for market data…</span>
+</div>
+<div class="grid">
+ <main class="maincol">
+  <section class="panel chartpanel">
+   <div class="panelhead"><span>PRICE ACTION / ADVANCED CHART</span><span id="chartPair" class="muted">BTCUSDT · 15m</span></div>
+   <div class="charttools">
+    <span class="toolgroup"><button class="tool active" data-draw="cursor" title="Curseur">↖</button><button class="tool" data-draw="hline" title="Ligne horizontale">━</button><button class="tool" data-draw="trend" title="Ligne de tendance">／</button><button class="tool" data-draw="text" title="Ajouter une annotation">T</button><button class="tool" data-draw="erase" title="Effacer les dessins">⌫</button></span>
+    <span class="toolgroup"><select id="indicatorSelect"><option value="">+ INDICATEUR</option><option value="ema20">EMA 20</option><option value="ema50">EMA 50</option><option value="sma200">SMA 200</option><option value="bb">Bollinger Bands</option><option value="vwap">VWAP session</option></select><button id="addIndicator">ADD</button></span>
+    <span class="chart-help">Sélectionne un outil puis clique / trace sur le graphique.</span>
+   </div>
+   <div class="panelbody chartbody"><div id="chart" class="chartwrap"><canvas id="drawingLayer"></canvas></div></div>
+  </section>
+  <div class="subcharts">
+   <section class="panel smallchart"><div class="panelhead"><span>RSI (14)</span><strong id="rsiVal" class="mono">—</strong></div><div class="panelbody"><div id="rsiChart" class="chartwrap"></div></div></section>
+   <section class="panel smallchart"><div class="panelhead"><span>MACD (12, 26, 9)</span><strong id="macdVal" class="mono">—</strong></div><div class="panelbody"><div id="macdChart" class="chartwrap"></div></div></section>
+  </div>
+  <section class="panel"><div class="panelhead"><span>LIQUIDITY HEATMAP · ORDER BOOK HISTORY</span><span class="status">LIVE SNAPSHOTS · BINANCE SPOT</span></div><div class="panelbody"><div class="heatmap-meta"><span>ASK LIQUIDITY ↑</span><span>TIME →</span><span>BID LIQUIDITY ↓</span></div><canvas id="liquidityMap" width="1200" height="300"></canvas><div class="heat-legend"><span>LOW DEPTH</span><i></i><i></i><i></i><i></i><span>HIGH DEPTH</span></div><div class="status" style="margin-top:7px">Historique glissant des niveaux visibles du carnet BTCUSDT. Intensité = taille relative affichée, pas liquidations futures.</div></div></section>
+  <section class="panel"><div class="panelhead"><span>RECENT AGGREGATED TRADES</span><span class="status">LIVE · BINANCE</span></div><div class="panelbody" style="padding-top:0"><div id="trades"></div></div></section>
+ </main>
+ <aside class="sidecol">
+  <section class="panel"><div class="panelhead"><span>ORDER BOOK · 20 LEVELS</span><span class="pill">BINANCE SPOT</span></div><div class="panelbody">
+   <div class="bookgrid"><div><div class="status up">BIDS / BUY</div><div id="bids"></div></div><div><div class="status down">ASKS / SELL</div><div id="asks"></div></div></div>
+   <div class="bookmid" id="midprice">—</div><div class="barline"><i id="bidbar" style="width:50%"></i><i id="askbar" style="width:50%"></i></div>
+  </div></section>
+  <section class="panel"><div class="panelhead"><span>TECHNICAL INDICATORS</span><span class="pill">LIVE</span></div><div class="panelbody">
+   <div class="indicatorrow"><span class="muted">EMA 20</span><b id="ema20">—</b></div><div class="indicatorrow"><span class="muted">EMA 50</span><b id="ema50">—</b></div><div class="indicatorrow"><span class="muted">RSI 14</span><b id="rsiSide">—</b></div><div class="indicatorrow"><span class="muted">MACD</span><b id="macdSide">—</b></div><div class="indicatorrow"><span class="muted">ATR 14</span><b id="atr">—</b></div><div class="indicatorrow"><span class="muted">TREND (EMA)</span><b id="trend">—</b></div>
+  </div></section>
+  <section class="panel"><div class="panelhead"><span>FUTURES SNAPSHOT</span><span class="status">BINANCE USDⓈ-M</span></div><div class="panelbody">
+   <div class="indicatorrow"><span class="muted">MARK PRICE</span><b id="mark">—</b></div><div class="indicatorrow"><span class="muted">FUNDING RATE</span><b id="funding">—</b></div><div class="indicatorrow"><span class="muted">OPEN INTEREST</span><b id="oi">—</b></div><div class="indicatorrow"><span class="muted">24H LONG/SHORT</span><b id="ls">—</b></div><div class="status" style="margin-top:8px">Futures endpoints are polled periodically. Availability may vary by region/API limits.</div>
+  </div></section>
+  <section class="panel"><div class="panelhead"><span>PRICE MONITORING</span><span class="status">LOCAL SESSION</span></div><div class="panelbody"><div class="alertrow"><select id="alertMode"><option value="above">ABOVE</option><option value="below">BELOW</option></select><input id="alertPrice" type="number" placeholder="Target price" min="0" step="any"><button id="addAlert">ADD</button></div><div id="alerts" class="alertlist">No active alerts.</div></div></section>
+ </aside>
+</div>
+<div class="foot">ATLAS est un outil d'observation, pas un service d'exécution d'ordres ni un conseil financier. Les flux sont fournis par des API publiques et peuvent être retardés, limités ou indisponibles. Le carnet est propre à Binance BTCUSDT, non consolidé. La carte visualise la profondeur instantanée, pas les liquidations. Aucune clé API n'est requise ni stockée. Les données Futures sont indicatives.</div>
+</div>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), fmt=(n,d=2)=>Number.isFinite(+n)?(+n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+let symbol='BTCUSDT', interval='15m', ws=null, reconnectTimer=null, book={bids:[],asks:[]}, candles=[], trades=[], lastPrice=0, alerts=[], sound=false, chart, candleSeries, volumeSeries, rsiChart,rsiSeries,macdChart,macdSeries;\nlet drawMode='cursor',drawings=[],pendingDraw=null,indicatorSeries={},heatHistory=[];
+const api='https://api.binance.com', fut='https://fapi.binance.com';
+function setConnection(ok,msg){$('liveDot').classList.toggle('live',ok);$('connection').textContent=msg|| (ok?'LIVE':'RECONNECTING')}
+function makeChart(el,height){return LightweightCharts.createChart(el,{width:el.clientWidth,height,layout:{background:{color:'#ffffff'},textColor:'#657384',fontFamily:'IBM Plex Mono'},grid:{vertLines:{color:'#edf0f3'},horzLines:{color:'#edf0f3'}},rightPriceScale:{borderColor:'#d8dee5'},timeScale:{borderColor:'#d8dee5',timeVisible:true,secondsVisible:false},crosshair:{mode:1}})}
+function initCharts(){
+ chart=makeChart($('chart'),390);candleSeries=chart.addCandlestickSeries({upColor:'#00c995',downColor:'#ff5268',borderUpColor:'#00c995',borderDownColor:'#ff5268',wickUpColor:'#00c995',wickDownColor:'#ff5268'});volumeSeries=chart.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'volume',scaleMargins:{top:.82,bottom:0}});
+ rsiChart=makeChart($('rsiChart'),110);rsiSeries=rsiChart.addLineSeries({color:'#55a9ff',lineWidth:2,priceLineVisible:false,lastValueVisible:true});rsiChart.priceScale('right').applyOptions({scaleMargins:{top:.1,bottom:.1}});
+ macdChart=makeChart($('macdChart'),110);macdSeries=macdChart.addLineSeries({color:'#eab85b',lineWidth:2,priceLineVisible:false});
+ new ResizeObserver(()=>{for(const [c,e] of [[chart,'chart'],[rsiChart,'rsiChart'],[macdChart,'macdChart']])c.applyOptions({width:$(e).clientWidth});resizeDrawingLayer();renderDrawings()}).observe($('chart'));\nsetupDrawingTools();
+}
+async function json(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function loadHistory(){try{const data=await json(`${api}/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=300`);candles=data.map(k=>({time:k[0]/1000,open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5]}));candleSeries.setData(candles);volumeSeries.setData(candles.map(c=>({time:c.time,value:c.volume,color:c.close>=c.open?'#00a77b88':'#d8445888'})));updateIndicators()}catch(e){$('updated').textContent='History unavailable: '+e.message}}
+function ema(vals,p){let k=2/(p+1),out=[],v;vals.forEach((x,i)=>{v=i===0?x:x*k+v*(1-k);out.push(v)});return out}
+function calcRsi(vals,p=14){let out=Array(vals.length).fill(null);for(let i=p;i<vals.length;i++){let gain=0,loss=0;for(let j=i-p+1;j<=i;j++){let d=vals[j]-vals[j-1];if(d>0)gain+=d;else loss-=d}out[i]=loss===0?100:100-100/(1+gain/loss)}return out}
+function updateIndicators(){if(candles.length<5)return;const cls=candles.map(c=>c.close),e20=ema(cls,20),e50=ema(cls,50),rsi=calcRsi(cls),m12=ema(cls,12),m26=ema(cls,26),mac=m12.map((v,i)=>v-m26[i]),sig=ema(mac,9),i=cls.length-1;let tr=candles.map((c,j)=>j?Math.max(c.high-c.low,Math.abs(c.high-candles[j-1].close),Math.abs(c.low-candles[j-1].close)):c.high-c.low),atr=tr.slice(-14).reduce((a,b)=>a+b,0)/Math.min(14,tr.length);
+$('ema20').textContent=fmt(e20[i]);$('ema50').textContent=fmt(e50[i]);$('rsiSide').textContent=fmt(rsi[i],1);$('rsiVal').textContent=fmt(rsi[i],1);$('macdSide').textContent=fmt(mac[i]-sig[i],2);$('macdVal').textContent=fmt(mac[i]-sig[i],2);$('atr').textContent=fmt(atr);$('trend').textContent=e20[i]>e50[i]?'BULLISH':'BEARISH';$('trend').className=e20[i]>e50[i]?'up':'down';
+rsiSeries.setData(rsi.map((v,j)=>v==null?null:{time:candles[j].time,value:v}).filter(Boolean));macdSeries.setData(mac.map((v,j)=>({time:candles[j].time,value:v-sig[j]})));
 const vals=candles.map(c=>c.close),times=candles.map(c=>c.time);
 if(indicatorSeries.ema20)indicatorSeries.ema20.setData(e20.map((v,j)=>({time:times[j],value:v})));
 if(indicatorSeries.ema50)indicatorSeries.ema50.setData(e50.map((v,j)=>({time:times[j],value:v})));
 if(indicatorSeries.sma200){const sma=vals.map((_,j)=>j<199?null:vals.slice(j-199,j+1).reduce((a,b)=>a+b,0)/200);indicatorSeries.sma200.setData(sma.map((v,j)=>v==null?null:{time:times[j],value:v}).filter(Boolean))}
 if(indicatorSeries.bb){const upper=[],lower=[],mid=[];for(let j=19;j<vals.length;j++){const a=vals.slice(j-19,j+1),m=a.reduce((x,y)=>x+y,0)/20,sd=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/20);mid.push({time:times[j],value:m});upper.push({time:times[j],value:m+2*sd});lower.push({time:times[j],value:m-2*sd})}indicatorSeries.bb.mid.setData(mid);indicatorSeries.bb.upper.setData(upper);indicatorSeries.bb.lower.setData(lower)}
 if(indicatorSeries.vwap){let pv=0,vol=0;indicatorSeries.vwap.setData(candles.map(c=>{const typical=(c.high+c.low+c.close)/3;pv+=typical*c.volume;vol+=c.volume;return {time:c.time,value:vol?pv/vol:typical}}))}
-"""
-html=html.replace(needle,replacement)
 
-# Add drawing and heatmap functions before renderBook.
-anchor="function renderBook(){"
-functions=r"""
+}
+
 function setupDrawingTools(){
  document.querySelectorAll('[data-draw]').forEach(btn=>btn.addEventListener('click',()=>{
   drawMode=btn.dataset.draw;document.querySelectorAll('[data-draw]').forEach(x=>x.classList.toggle('active',x===btn));
@@ -96,14 +184,25 @@ function renderDrawings(preview=null){const cv=$('drawingLayer');if(!cv)return;c
 function addIndicator(){const key=$('indicatorSelect').value;if(!key)return;if(indicatorSeries[key]){alert('Cet indicateur est déjà affiché.');return}const colors={ema20:'#087f5b',ema50:'#245f9e',sma200:'#946200',vwap:'#8756a8'};if(key==='bb'){indicatorSeries.bb={mid:chart.addLineSeries({color:'#8996a5',lineWidth:1,priceLineVisible:false}),upper:chart.addLineSeries({color:'#a7b3bf',lineWidth:1,priceLineVisible:false}),lower:chart.addLineSeries({color:'#a7b3bf',lineWidth:1,priceLineVisible:false})}}else{indicatorSeries[key]=chart.addLineSeries({color:colors[key],lineWidth:2,priceLineVisible:false})}updateIndicators()}
 function recordHeatmap(){if(!book.bids.length||!book.asks.length)return;const mid=(+book.bids[0][0]+ +book.asks[0][0])/2;const step=mid*0.0005;const rows=24,levels=[];for(let i=0;i<rows;i++){const price=mid+(i-12)*step;const side=price<mid?book.bids:book.asks;let nearest=side.reduce((best,x)=>Math.abs(+x[0]-price)<Math.abs(+best[0]-price)?x:best,side[0]);levels.push({price,size:nearest?+nearest[1]:0})}heatHistory.push({time:Date.now(),mid,levels});if(heatHistory.length>90)heatHistory.shift();drawHeatmap()}
 function drawHeatmap(){const cv=$('liquidityMap');if(!cv)return;const ctx=cv.getContext('2d'),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#fbfcfd';ctx.fillRect(0,0,w,h);if(!heatHistory.length){ctx.fillStyle='#697786';ctx.font='16px Inter';ctx.fillText('Waiting for order book snapshots…',24,40);return}const cols=heatHistory.length,rows=24,cw=w/90,rh=h/rows,max=Math.max(1e-8,...heatHistory.flatMap(s=>s.levels.map(x=>x.size)));for(let x=0;x<cols;x++){const snap=heatHistory[x];for(let y=0;y<rows;y++){const v=snap.levels[y].size/max,intensity=Math.pow(v,.55);const ask=y<12;const a=.06+intensity*.88;ctx.fillStyle=ask?`rgba(194,61,75,${a})`:`rgba(8,127,91,${a})`;ctx.fillRect((90-cols+x)*cw,y*rh,Math.max(1,cw-1),Math.max(1,rh-1))}}ctx.strokeStyle='#d8dee5';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();ctx.fillStyle='#667483';ctx.font='14px IBM Plex Mono';ctx.fillText('ASK',8,18);ctx.fillText('BID',8,h-8);ctx.fillText('−90 snapshots',8,h-26);ctx.fillText('NOW',w-45,h-8)}
-"""
-html=html.replace(anchor,functions+"\n"+anchor)
 
-# Call heatmap sampling from live book updates, and add indicator control listener.
-html=html.replace("book.bids=d.b||book.bids;book.asks=d.a||book.asks;renderBook()",
-                  "book.bids=d.b||book.bids;book.asks=d.a||book.asks;renderBook()")
-html=html.replace("initCharts();restart();setInterval(loadFutures,30000);",
-                  "initCharts();$('addIndicator').onclick=addIndicator;restart();setInterval(recordHeatmap,2000);setInterval(loadFutures,30000);")
-
-p.write_text(html,encoding="utf-8")
-print(f"Terminal enrichi : {p} ({p.stat().st_size:,} octets)")
+function renderBook(){const bids=book.bids.slice(0,20),asks=book.asks.slice(0,20);if(!bids.length||!asks.length)return;const bq=bids.reduce((s,x)=>s+x[1],0),aq=asks.reduce((s,x)=>s+x[1],0),total=bq+aq,imb=total?bq/total*100:0,mid=(+bids[0][0]+ +asks[0][0])/2,spread=+asks[0][0]- +bids[0][0];$('spread').textContent=fmt(spread,2);$('imbalance').textContent=fmt(imb,1)+'%';$('imbalance').className=imb>=50?'up':'down';$('midprice').textContent=fmt(mid,2);$('bidbar').style.width=imb+'%';$('askbar').style.width=(100-imb)+'%';
+const max=Math.max(...bids.map(x=>+x[1]),...asks.map(x=>+x[1]),.00001);
+$('bids').innerHTML=bids.map(x=>`<div class="trade bidbar"><span class="up">${fmt(x[0],1)}</span><span>${fmt(x[1],4)}</span></div>`).join('');
+$('asks').innerHTML=asks.map(x=>`<div class="trade askbar"><span class="down">${fmt(x[0],1)}</span><span>${fmt(x[1],4)}</span></div>`).join('');
+const levels=[...bids.slice(0,12).reverse(),...asks.slice(0,12)];$('heatmap').innerHTML=levels.map(x=>{let v=+x[1],alpha=.12+.75*v/max;return `<div class="heatcell" style="background:${x===undefined?'#17232d':(bids.includes(x)?`rgba(0,211,154,${alpha})`:`rgba(255,82,104,${alpha})`)}"><span>${fmt(x[0],0)}</span></div>`}).join('');
+}
+function renderTrades(){ $('trades').innerHTML=trades.slice(0,18).map(t=>`<div class="trade"><span class="${t.m?'down':'up'}">${t.m?'SELL':'BUY'}</span><span>${fmt(t.p,1)}</span><span>${fmt(t.q,4)} BTC</span></div>`).join('')||'<div class="status">Waiting for trades…</div>'}
+function updateTicker(d){lastPrice=+d.c;$('price').textContent=fmt(d.c,2);$('change').textContent=(+d.P>=0?'+':'')+fmt(d.P,2)+'%';$('change').className=+d.P>=0?'up':'down';$('highlow').textContent=fmt(d.h,0)+' / '+fmt(d.l,0);$('volume').textContent=fmt(d.v,0);$('updated').textContent='Updated '+new Date().toLocaleTimeString();checkAlerts()}
+function updateKline(k){const c={time:k.t/1000,open:+k.o,high:+k.h,low:+k.l,close:+k.c,volume:+k.v};const last=candles[candles.length-1];if(last&&last.time===c.time)candles[candles.length-1]=c;else if(!last||c.time>last.time)candles.push(c);if(candles.length>500)candles.shift();candleSeries.update(c);volumeSeries.update({time:c.time,value:c.volume,color:c.close>=c.open?'#00a77b88':'#d8445888'});updateIndicators()}
+function connect(){if(ws){ws.onclose=null;ws.close()}clearTimeout(reconnectTimer);setConnection(false,'CONNECTING');const s=symbol.toLowerCase(),stream=`${s}@ticker/${s}@depth20@100ms/${s}@aggTrade/${s}@kline_${interval}`;ws=new WebSocket(`wss://stream.binance.com:9443/stream?streams=${stream}`);
+ws.onopen=()=>setConnection(true,'LIVE');ws.onmessage=e=>{try{const x=JSON.parse(e.data),d=x.data;if(d.e==='24hrTicker')updateTicker(d);else if(d.e==='depthUpdate'){book.bids=d.b||book.bids;book.asks=d.a||book.asks;renderBook()}else if(d.e==='aggTrade'){trades.unshift({p:+d.p,q:+d.q,m:d.m});trades=trades.slice(0,30);renderTrades()}else if(d.e==='kline')updateKline(d.k)}catch(err){console.warn(err)}};ws.onerror=()=>setConnection(false,'FEED ERROR');ws.onclose=()=>{setConnection(false,'RECONNECTING');reconnectTimer=setTimeout(connect,2500)}}
+async function loadFutures(){try{const [p,f,o,l]=await Promise.all([json(`${fut}/fapi/v1/premiumIndex?symbol=${symbol}`),json(`${fut}/fapi/v1/fundingRate?symbol=${symbol}&limit=1`),json(`${fut}/fapi/v1/openInterest?symbol=${symbol}`),json(`${fut}/futures/data/globalLongShortAccountRatio?symbol=${symbol}&period=5m&limit=1`)]);$('mark').textContent=fmt(p.markPrice,2);$('funding').textContent=(+p.lastFundingRate*100).toFixed(4)+'%';$('oi').textContent=fmt(o.openInterest,2);$('ls').textContent=l[0]?fmt(l[0].longShortRatio,3):'—'}catch(e){$('mark').textContent='Unavailable'}}
+function checkAlerts(){alerts.forEach(a=>{if(!a.hit&&((a.mode==='above'&&lastPrice>=a.price)||(a.mode==='below'&&lastPrice<=a.price))){a.hit=true;if(sound){try{const ctx=new AudioContext(),osc=ctx.createOscillator();osc.connect(ctx.destination);osc.frequency.value=880;osc.start();osc.stop(ctx.currentTime+.25)}catch(e){}}renderAlerts()}})}
+function renderAlerts(){$('alerts').innerHTML=alerts.length?alerts.map((a,i)=>`<div style="padding:5px 0;border-bottom:1px solid #1a2530">${a.hit?'<span class="up">TRIGGERED</span>':a.mode.toUpperCase()} ${fmt(a.price,2)} <button data-del="${i}" style="float:right;padding:2px 6px">×</button></div>`).join(''):'No active alerts.';$('alerts').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{alerts.splice(+b.dataset.del,1);renderAlerts()})}
+async function restart(){symbol=$('symbol').value;interval=$('interval').value;$('chartPair').textContent=symbol+' · '+interval;book={bids:[],asks:[]};trades=[];await loadHistory();connect();loadFutures()}
+$('symbol').onchange=restart;$('interval').onchange=restart;$('refresh').onclick=restart;$('sound').onclick=()=>{sound=!sound;$('sound').textContent='ALERT SOUND: '+(sound?'ON':'OFF')};$('addAlert').onclick=()=>{const p=+$('alertPrice').value;if(p>0){alerts.push({mode:$('alertMode').value,price:p,hit:false});$('alertPrice').value='';renderAlerts()}};
+initCharts();$('addIndicator').onclick=addIndicator;restart();setInterval(recordHeatmap,2000);setInterval(loadFutures,30000);setInterval(()=>{if(lastPrice)$('updated').textContent='Last tick '+new Date().toLocaleTimeString()},5000);
+})();
+</script>
+</body>
+</html>
