@@ -1,86 +1,109 @@
 from pathlib import Path
-import re
+p=Path("/mnt/data/index.html")
+html=p.read_text(encoding="utf-8")
 
-p = Path("/mnt/data/index.html")
-html = p.read_text(encoding="utf-8")
+# Expand chart area and add a compact charting toolbar with drawing and indicator controls.
+html=html.replace(
+'<section class="panel chartpanel"><div class="panelhead"><span>PRICE ACTION / CANDLES</span><span id="chartPair" class="muted">BTCUSDT · 15m</span></div><div class="panelbody" style="height:calc(100% - 36px)"><div id="chart" class="chartwrap"></div></div></section>',
+'''<section class="panel chartpanel">
+   <div class="panelhead"><span>PRICE ACTION / ADVANCED CHART</span><span id="chartPair" class="muted">BTCUSDT · 15m</span></div>
+   <div class="charttools">
+    <span class="toolgroup"><button class="tool active" data-draw="cursor" title="Curseur">↖</button><button class="tool" data-draw="hline" title="Ligne horizontale">━</button><button class="tool" data-draw="trend" title="Ligne de tendance">／</button><button class="tool" data-draw="text" title="Ajouter une annotation">T</button><button class="tool" data-draw="erase" title="Effacer les dessins">⌫</button></span>
+    <span class="toolgroup"><select id="indicatorSelect"><option value="">+ INDICATEUR</option><option value="ema20">EMA 20</option><option value="ema50">EMA 50</option><option value="sma200">SMA 200</option><option value="bb">Bollinger Bands</option><option value="vwap">VWAP session</option></select><button id="addIndicator">ADD</button></span>
+    <span class="chart-help">Sélectionne un outil puis clique / trace sur le graphique.</span>
+   </div>
+   <div class="panelbody chartbody"><div id="chart" class="chartwrap"><canvas id="drawingLayer"></canvas></div></div>
+  </section>'''
+)
+html=html.replace(
+'<section class="panel"><div class="panelhead"><span>LIQUIDITY DISTRIBUTION · LIVE ORDER BOOK</span><span class="status">DEPTH SNAPSHOT · NOT LIQUIDATIONS</span></div><div class="panelbody"><div class="heat" id="heatmap"></div><div class="status" style="margin-top:7px">Cell intensity represents relative visible resting size around the mid-price. Binance BTCUSDT only.</div></div></section>',
+'''<section class="panel"><div class="panelhead"><span>LIQUIDITY HEATMAP · ORDER BOOK HISTORY</span><span class="status">LIVE SNAPSHOTS · BINANCE SPOT</span></div><div class="panelbody"><div class="heatmap-meta"><span>ASK LIQUIDITY ↑</span><span>TIME →</span><span>BID LIQUIDITY ↓</span></div><canvas id="liquidityMap" width="1200" height="300"></canvas><div class="heat-legend"><span>LOW DEPTH</span><i></i><i></i><i></i><i></i><span>HIGH DEPTH</span></div><div class="status" style="margin-top:7px">Historique glissant des niveaux visibles du carnet BTCUSDT. Intensité = taille relative affichée, pas liquidations futures.</div></div></section>'''
+)
 
-# Switch document chrome to a restrained institutional light palette.
-html = html.replace('<meta name="theme-color" content="#090d12">',
-                    '<meta name="theme-color" content="#f3f5f7">')
-html = html.replace('<title>ATLAS BTC TERMINAL</title>',
-                    '<title>ATLAS | Digital Asset Market Intelligence</title>')
-
-light_css = r"""
+extra_css=r"""
 <style>
-:root{
- color-scheme:light;
- --bg:#f1f3f5;--panel:#ffffff;--panel2:#f6f8fa;--line:#d8dee5;
- --muted:#697786;--text:#17212b;--green:#087f5b;--red:#c23d4b;
- --amber:#946200;--blue:#245f9e;--mono:"IBM Plex Mono",monospace;
- --sans:"Inter",Arial,sans-serif
-}
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:12px}
-button,input,select{background:#fff;color:#17212b;border:1px solid #cbd3dc;border-radius:0}
-button{font-weight:600;letter-spacing:.25px}
-button:hover,.active{background:#f1f6f4;border-color:#087f5b;color:#087f5b}
-header{height:62px;background:#fff;border-bottom:1px solid #cbd3dc;box-shadow:0 1px 2px #17212b0a}
-.brand{font-size:14px;letter-spacing:2.2px;color:#152333}
-.brand b{color:#087f5b}
-.pill{background:#f6f8fa;border-color:#d8dee5;color:#596777}
-.shell{padding:16px;max-width:1920px}
-.tickerbar{background:#fff;border-color:#cfd7df}
-.metric{padding:13px 15px;border-color:#e1e6eb}
-.metric label{color:#687786;font-size:9px;font-weight:700;letter-spacing:1.15px}
-.metric strong{color:#17212b;font-size:18px}
-.controls{margin:12px 0 14px}
-.controls select,.controls button{min-height:34px}
-.panel{background:#fff;border-color:#cfd7df;box-shadow:0 1px 2px #17212b08}
-.panelhead{height:38px;background:#fafbfc;border-bottom-color:#dfe4e9;color:#334252;font-size:9px;letter-spacing:1.15px}
-.panelbody{padding:11px}
-.chartpanel{height:445px}
-.chartwrap{height:405px}
-.smallchart{height:150px}
-.smallchart .chartwrap{height:115px}
-td{border-top-color:#edf0f3;color:#263442}
-th{background:#f5f7f9;color:#637282;border-bottom:1px solid #dfe4e9}
-.bidbar{background:linear-gradient(90deg,transparent 0%,#087f5b12 100%)}
-.askbar{background:linear-gradient(90deg,transparent 0%,#c23d4b12 100%)}
-.bookmid{border-color:#dfe4e9;color:#17212b}
-.barline{background:#e8edf1}
-.indicatorrow,.trade{border-bottom-color:#edf0f3}
-.status,.muted{color:#718091}
-.foot{color:#6b7886;border-top:1px solid #d8dee5;margin-top:12px}
-.heatcell{border-color:#d5e0dc}
-.alertlist{color:#667483}
-.error{color:#946200}
-@media(max-width:650px){header{height:56px}.shell{padding:8px}.metric strong{font-size:15px}}
+.chartpanel{height:510px}
+.charttools{min-height:42px;padding:5px 9px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #dfe4e9;background:#f7f9fb}
+.toolgroup{display:flex;gap:3px;align-items:center}
+.charttools button{min-width:31px;height:29px;padding:3px 8px;font-family:var(--mono);font-weight:700}
+.charttools button.active{background:#e8f3ee;border-color:#087f5b;color:#087f5b}
+.charttools select{height:29px;padding:3px 7px;font-size:10px}
+.chart-help{font-size:10px;color:#758292}
+.chartbody{height:calc(100% - 80px)!important;padding:7px!important}
+#chart{position:relative;height:100%;width:100%}
+#drawingLayer{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+#drawingLayer.draw-enabled{pointer-events:auto;cursor:crosshair}
+#liquidityMap{display:block;width:100%;height:250px;border:1px solid #dfe4e9;background:#fbfcfd}
+.heatmap-meta{display:flex;justify-content:space-between;color:#697786;font-size:9px;font-weight:700;letter-spacing:.8px;margin:0 0 7px}
+.heat-legend{display:flex;align-items:center;gap:5px;margin-top:8px;color:#697786;font-size:9px}
+.heat-legend i{width:24px;height:7px;background:#dcefe8;border:1px solid #cbded6}
+.heat-legend i:nth-of-type(2){background:#9fd5c1}.heat-legend i:nth-of-type(3){background:#48a985}.heat-legend i:nth-of-type(4){background:#087f5b}
+@media(max-width:650px){.chartpanel{height:470px}.charttools{gap:6px}.chart-help{display:none}#liquidityMap{height:200px}}
 </style>
 """
-html = html.replace("</head>", light_css + "\n</head>")
+html=html.replace("</head>",extra_css+"\n</head>")
 
-# Give chart canvases a matching white institutional appearance.
-html = html.replace(
-    "background:{color:'#0e141c'},textColor:'#8292a3',fontFamily:'IBM Plex Mono'",
-    "background:{color:'#ffffff'},textColor:'#657384',fontFamily:'IBM Plex Mono'"
-)
-html = html.replace(
-    "vertLines:{color:'#18232e'},horzLines:{color:'#18232e'}",
-    "vertLines:{color:'#edf0f3'},horzLines:{color:'#edf0f3'}"
-)
-html = html.replace(
-    "borderColor:'#293643'",
-    "borderColor:'#d8dee5'"
+# Add drawing/indicator/heatmap state to the app.
+html=html.replace(
+"let symbol='BTCUSDT', interval='15m', ws=null, reconnectTimer=null, book={bids:[],asks:[]}, candles=[], trades=[], lastPrice=0, alerts=[], sound=false, chart, candleSeries, volumeSeries, rsiChart,rsiSeries,macdChart,macdSeries;",
+"let symbol='BTCUSDT', interval='15m', ws=null, reconnectTimer=null, book={bids:[],asks:[]}, candles=[], trades=[], lastPrice=0, alerts=[], sound=false, chart, candleSeries, volumeSeries, rsiChart,rsiSeries,macdChart,macdSeries;\\nlet drawMode='cursor',drawings=[],pendingDraw=null,indicatorSeries={},heatHistory=[];"
 )
 
-# Refine visible identity and terminology for a presentation-ready terminal.
-html = html.replace("ATLAS <b>///</b> BTC TERMINAL",
-                    "ATLAS <b>·</b> DIGITAL ASSET INTELLIGENCE")
-html = html.replace("PUBLIC MARKET DATA", "MARKET DATA MONITOR")
-html = html.replace("LIQUIDITY MAP · LIVE ORDER BOOK LEVELS",
-                    "LIQUIDITY DISTRIBUTION · LIVE ORDER BOOK")
-html = html.replace("TECHNICAL SUMMARY", "TECHNICAL INDICATORS")
-html = html.replace("PRICE ALERTS", "PRICE MONITORING")
+# Modify chart initialization to include the overlay canvas resize handling.
+html=html.replace(
+"chart=makeChart($('chart'),390);candleSeries=chart.addCandlestickSeries",
+"chart=makeChart($('chart'),390);candleSeries=chart.addCandlestickSeries"
+)
+html=html.replace(
+"new ResizeObserver(()=>{for(const [c,e] of [[chart,'chart'],[rsiChart,'rsiChart'],[macdChart,'macdChart']])c.applyOptions({width:$(e).clientWidth})}).observe($('chart'));",
+"new ResizeObserver(()=>{for(const [c,e] of [[chart,'chart'],[rsiChart,'rsiChart'],[macdChart,'macdChart']])c.applyOptions({width:$(e).clientWidth});resizeDrawingLayer();renderDrawings()}).observe($('chart'));\\nsetupDrawingTools();"
+)
 
-p.write_text(html, encoding="utf-8")
-print(f"Version institutionnelle claire créée : {p} ({p.stat().st_size:,} octets)")
+# Add indicator series updates within updateIndicators.
+needle="rsiSeries.setData(rsi.map((v,j)=>v==null?null:{time:candles[j].time,value:v}).filter(Boolean));macdSeries.setData(mac.map((v,j)=>({time:candles[j].time,value:v-sig[j]})));"
+replacement=needle+"""
+const vals=candles.map(c=>c.close),times=candles.map(c=>c.time);
+if(indicatorSeries.ema20)indicatorSeries.ema20.setData(e20.map((v,j)=>({time:times[j],value:v})));
+if(indicatorSeries.ema50)indicatorSeries.ema50.setData(e50.map((v,j)=>({time:times[j],value:v})));
+if(indicatorSeries.sma200){const sma=vals.map((_,j)=>j<199?null:vals.slice(j-199,j+1).reduce((a,b)=>a+b,0)/200);indicatorSeries.sma200.setData(sma.map((v,j)=>v==null?null:{time:times[j],value:v}).filter(Boolean))}
+if(indicatorSeries.bb){const upper=[],lower=[],mid=[];for(let j=19;j<vals.length;j++){const a=vals.slice(j-19,j+1),m=a.reduce((x,y)=>x+y,0)/20,sd=Math.sqrt(a.reduce((x,y)=>x+(y-m)**2,0)/20);mid.push({time:times[j],value:m});upper.push({time:times[j],value:m+2*sd});lower.push({time:times[j],value:m-2*sd})}indicatorSeries.bb.mid.setData(mid);indicatorSeries.bb.upper.setData(upper);indicatorSeries.bb.lower.setData(lower)}
+if(indicatorSeries.vwap){let pv=0,vol=0;indicatorSeries.vwap.setData(candles.map(c=>{const typical=(c.high+c.low+c.close)/3;pv+=typical*c.volume;vol+=c.volume;return {time:c.time,value:vol?pv/vol:typical}}))}
+"""
+html=html.replace(needle,replacement)
+
+# Add drawing and heatmap functions before renderBook.
+anchor="function renderBook(){"
+functions=r"""
+function setupDrawingTools(){
+ document.querySelectorAll('[data-draw]').forEach(btn=>btn.addEventListener('click',()=>{
+  drawMode=btn.dataset.draw;document.querySelectorAll('[data-draw]').forEach(x=>x.classList.toggle('active',x===btn));
+  const cv=$('drawingLayer');cv.classList.toggle('draw-enabled',drawMode!=='cursor'&&drawMode!=='erase');
+  if(drawMode==='erase'){drawings=[];pendingDraw=null;renderDrawings();drawMode='cursor';document.querySelector('[data-draw="cursor"]').classList.add('active');cv.classList.remove('draw-enabled')}
+ }));
+ const cv=$('drawingLayer');cv.addEventListener('pointerdown',e=>{
+  if(drawMode==='cursor'||drawMode==='erase')return;
+  const r=cv.getBoundingClientRect(),pt={x:e.clientX-r.left,y:e.clientY-r.top};
+  if(drawMode==='text'){const text=prompt('Texte de l’annotation :');if(text){drawings.push({type:'text',a:pt,text});renderDrawings()}return}
+  if(drawMode==='hline'){drawings.push({type:'hline',a:pt,b:{x:r.width,y:pt.y}});renderDrawings();return}
+  if(drawMode==='trend'){pendingDraw={type:'trend',a:pt,b:pt};cv.setPointerCapture(e.pointerId)}
+ });
+ cv.addEventListener('pointermove',e=>{if(!pendingDraw)return;const r=cv.getBoundingClientRect();pendingDraw.b={x:e.clientX-r.left,y:e.clientY-r.top};renderDrawings(pendingDraw)});
+ cv.addEventListener('pointerup',()=>{if(pendingDraw){drawings.push({...pendingDraw});pendingDraw=null;renderDrawings()}});
+ resizeDrawingLayer();
+}
+function resizeDrawingLayer(){const cv=$('drawingLayer');if(!cv)return;const r=cv.getBoundingClientRect(),dpr=window.devicePixelRatio||1;cv.width=Math.max(1,Math.floor(r.width*dpr));cv.height=Math.max(1,Math.floor(r.height*dpr));const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0)}
+function renderDrawings(preview=null){const cv=$('drawingLayer');if(!cv)return;const r=cv.getBoundingClientRect(),ctx=cv.getContext('2d'),dpr=window.devicePixelRatio||1;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,r.width,r.height);[...drawings,...(preview?[preview]:[])].forEach(d=>{ctx.strokeStyle='#c18a24';ctx.fillStyle='#946200';ctx.lineWidth=1.5;ctx.setLineDash(d.type==='hline'?[5,4]:[]);if(d.type==='hline'||d.type==='trend'){ctx.beginPath();ctx.moveTo(d.a.x,d.a.y);ctx.lineTo(d.b.x,d.b.y);ctx.stroke();ctx.fillRect(d.a.x-3,d.a.y-3,6,6);if(d.type==='trend')ctx.fillRect(d.b.x-3,d.b.y-3,6,6)}else if(d.type==='text'){ctx.font='12px Inter,Arial';ctx.fillText(d.text,d.a.x,d.a.y)}});ctx.setLineDash([])}
+function addIndicator(){const key=$('indicatorSelect').value;if(!key)return;if(indicatorSeries[key]){alert('Cet indicateur est déjà affiché.');return}const colors={ema20:'#087f5b',ema50:'#245f9e',sma200:'#946200',vwap:'#8756a8'};if(key==='bb'){indicatorSeries.bb={mid:chart.addLineSeries({color:'#8996a5',lineWidth:1,priceLineVisible:false}),upper:chart.addLineSeries({color:'#a7b3bf',lineWidth:1,priceLineVisible:false}),lower:chart.addLineSeries({color:'#a7b3bf',lineWidth:1,priceLineVisible:false})}}else{indicatorSeries[key]=chart.addLineSeries({color:colors[key],lineWidth:2,priceLineVisible:false})}updateIndicators()}
+function recordHeatmap(){if(!book.bids.length||!book.asks.length)return;const mid=(+book.bids[0][0]+ +book.asks[0][0])/2;const step=mid*0.0005;const rows=24,levels=[];for(let i=0;i<rows;i++){const price=mid+(i-12)*step;const side=price<mid?book.bids:book.asks;let nearest=side.reduce((best,x)=>Math.abs(+x[0]-price)<Math.abs(+best[0]-price)?x:best,side[0]);levels.push({price,size:nearest?+nearest[1]:0})}heatHistory.push({time:Date.now(),mid,levels});if(heatHistory.length>90)heatHistory.shift();drawHeatmap()}
+function drawHeatmap(){const cv=$('liquidityMap');if(!cv)return;const ctx=cv.getContext('2d'),w=cv.width,h=cv.height;ctx.clearRect(0,0,w,h);ctx.fillStyle='#fbfcfd';ctx.fillRect(0,0,w,h);if(!heatHistory.length){ctx.fillStyle='#697786';ctx.font='16px Inter';ctx.fillText('Waiting for order book snapshots…',24,40);return}const cols=heatHistory.length,rows=24,cw=w/90,rh=h/rows,max=Math.max(1e-8,...heatHistory.flatMap(s=>s.levels.map(x=>x.size)));for(let x=0;x<cols;x++){const snap=heatHistory[x];for(let y=0;y<rows;y++){const v=snap.levels[y].size/max,intensity=Math.pow(v,.55);const ask=y<12;const a=.06+intensity*.88;ctx.fillStyle=ask?`rgba(194,61,75,${a})`:`rgba(8,127,91,${a})`;ctx.fillRect((90-cols+x)*cw,y*rh,Math.max(1,cw-1),Math.max(1,rh-1))}}ctx.strokeStyle='#d8dee5';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,h/2);ctx.lineTo(w,h/2);ctx.stroke();ctx.fillStyle='#667483';ctx.font='14px IBM Plex Mono';ctx.fillText('ASK',8,18);ctx.fillText('BID',8,h-8);ctx.fillText('−90 snapshots',8,h-26);ctx.fillText('NOW',w-45,h-8)}
+"""
+html=html.replace(anchor,functions+"\n"+anchor)
+
+# Call heatmap sampling from live book updates, and add indicator control listener.
+html=html.replace("book.bids=d.b||book.bids;book.asks=d.a||book.asks;renderBook()",
+                  "book.bids=d.b||book.bids;book.asks=d.a||book.asks;renderBook()")
+html=html.replace("initCharts();restart();setInterval(loadFutures,30000);",
+                  "initCharts();$('addIndicator').onclick=addIndicator;restart();setInterval(recordHeatmap,2000);setInterval(loadFutures,30000);")
+
+p.write_text(html,encoding="utf-8")
+print(f"Terminal enrichi : {p} ({p.stat().st_size:,} octets)")
