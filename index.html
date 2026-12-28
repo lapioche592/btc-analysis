@@ -136,15 +136,15 @@ th{background:#f5f7f9;color:#637282;border-bottom:1px solid #dfe4e9}
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id), fmt=(n,d=2)=>Number.isFinite(+n)?(+n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-let symbol='BTCUSDT', interval='15m', ws=null, reconnectTimer=null, book={bids:[],asks:[]}, candles=[], trades=[], lastPrice=0, alerts=[], sound=false, chart, candleSeries, volumeSeries, rsiChart,rsiSeries,macdChart,macdSeries;\nlet drawMode='cursor',drawings=[],pendingDraw=null,indicatorSeries={},heatHistory=[];
-const api='https://api.binance.com', fut='https://fapi.binance.com';
-function setConnection(ok,msg){$('liveDot').classList.toggle('live',ok);$('connection').textContent=msg|| (ok?'LIVE':'RECONNECTING')}
+let symbol='BTCUSDT', interval='15m', ws=null, reconnectTimer=null, book={bids:[],asks:[]}, candles=[], trades=[], lastPrice=0, alerts=[], sound=false, chart, candleSeries, volumeSeries, rsiChart,rsiSeries,macdChart,macdSeries;
+let drawMode='cursor',drawings=[],pendingDraw=null,indicatorSeries={},heatHistory=[];function setConnection(ok,msg){$('liveDot').classList.toggle('live',ok);$('connection').textContent=msg|| (ok?'LIVE':'RECONNECTING')}
 function makeChart(el,height){return LightweightCharts.createChart(el,{width:el.clientWidth,height,layout:{background:{color:'#ffffff'},textColor:'#657384',fontFamily:'IBM Plex Mono'},grid:{vertLines:{color:'#edf0f3'},horzLines:{color:'#edf0f3'}},rightPriceScale:{borderColor:'#d8dee5'},timeScale:{borderColor:'#d8dee5',timeVisible:true,secondsVisible:false},crosshair:{mode:1}})}
 function initCharts(){
  chart=makeChart($('chart'),390);candleSeries=chart.addCandlestickSeries({upColor:'#00c995',downColor:'#ff5268',borderUpColor:'#00c995',borderDownColor:'#ff5268',wickUpColor:'#00c995',wickDownColor:'#ff5268'});volumeSeries=chart.addHistogramSeries({priceFormat:{type:'volume'},priceScaleId:'volume',scaleMargins:{top:.82,bottom:0}});
  rsiChart=makeChart($('rsiChart'),110);rsiSeries=rsiChart.addLineSeries({color:'#55a9ff',lineWidth:2,priceLineVisible:false,lastValueVisible:true});rsiChart.priceScale('right').applyOptions({scaleMargins:{top:.1,bottom:.1}});
  macdChart=makeChart($('macdChart'),110);macdSeries=macdChart.addLineSeries({color:'#eab85b',lineWidth:2,priceLineVisible:false});
- new ResizeObserver(()=>{for(const [c,e] of [[chart,'chart'],[rsiChart,'rsiChart'],[macdChart,'macdChart']])c.applyOptions({width:$(e).clientWidth});resizeDrawingLayer();renderDrawings()}).observe($('chart'));\nsetupDrawingTools();
+ new ResizeObserver(()=>{for(const [c,e] of [[chart,'chart'],[rsiChart,'rsiChart'],[macdChart,'macdChart']])c.applyOptions({width:$(e).clientWidth});resizeDrawingLayer();renderDrawings()}).observe($('chart'));
+setupDrawingTools();
 }
 async function json(url){const r=await fetch(url);if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
 async function loadHistory(){try{const data=await json(`${api}/api/v3/klines?symbol=${symbol}&interval=${interval}&limit=300`);candles=data.map(k=>({time:k[0]/1000,open:+k[1],high:+k[2],low:+k[3],close:+k[4],volume:+k[5]}));candleSeries.setData(candles);volumeSeries.setData(candles.map(c=>({time:c.time,value:c.volume,color:c.close>=c.open?'#00a77b88':'#d8445888'})));updateIndicators()}catch(e){$('updated').textContent='History unavailable: '+e.message}}
